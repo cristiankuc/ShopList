@@ -9,7 +9,8 @@ namespace ShopList.Maui
             InitializeComponent();
 
             // registra las rutas de las paginas de la aplicacion
-            Routing.RegisterRoute(nameof(EditItemPage),typeof(EditItemPage));
+            Routing.RegisterRoute(nameof(EditItemPage), typeof(EditItemPage));
+            Routing.RegisterRoute(nameof(ItemDetailPage), typeof(ItemDetailPage));
         }
     }
 }
