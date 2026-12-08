@@ -57,7 +57,27 @@ namespace ShopList.Maui.ViewModels
 
         private async Task ShowNewFormAsync () 
             {
-                await Shell.Current.GoToAsync(nameof(EditItemPage));
+            await Shell.Current.GoToAsync(
+                nameof(EditItemPage),
+                parameters: new Dictionary<string, object>
+                {
+                        {"Item", new ShopListItem() },
+                        {"RefreshParentAction", RefreshAddedAction }
+                });
+                
+            }
+        [RelayCommand]
+        private async Task DeleteItem(ShopListItem item)
+        {
+            // Eliminar el articulo de la base de datos
+            await AppSqliteDatabase.DeleteAsync(item);
+            // Eliminar el articulo del ObservablesColletion
+            Items.Remove(item);
+
+        }
+        protected async Task RefreshAddedAction(ShopListItem item) 
+            {
+                Items.Add(item);
             }
     }
 }

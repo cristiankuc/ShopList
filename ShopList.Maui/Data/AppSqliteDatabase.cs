@@ -56,7 +56,7 @@ namespace ShopList.Maui.Data
             await connection.OpenAsync();
             using var query = connection.CreateCommand();
             query.CommandText =
-                 @"INSERT INTO ShopListItem
+                 @"INSERT INTO ShopListItems
                     (Nombre, Cantidad, Comprado)
                       VALUES ($nombre,$cantidad,$comprado);";
             query.Parameters.AddWithValue("$nombre", item.Nombre);
@@ -64,6 +64,15 @@ namespace ShopList.Maui.Data
             query.Parameters.AddWithValue("comprado", item.Comprado);
             await query.ExecuteNonQueryAsync();
         }
-            
+          public static async Task DeleteAsync(ShopListItem item)
+        {
+            using var connection = new SqliteConnection($"Data source={DatabasePath}");
+            await connection.OpenAsync();
+            using var query = connection.CreateCommand();
+            query.CommandText =
+                 @"DELETE  FROM ShopListItems WHERE Id = $id;";
+            query.Parameters.AddWithValue("$id", item.Id);
+            await query.ExecuteNonQueryAsync();
+        }
     }
 }

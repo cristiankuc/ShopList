@@ -15,6 +15,7 @@ namespace ShopList.Maui.ViewModels
             {
                 Item = (ShopListItem)item;
             }
+            query.Clear();
         }
     }
 }

@@ -1,19 +1,38 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using ShopList.Maui.Data;
 using ShopList.Maui.Models;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace ShopList.Maui.ViewModels
 {
-    public partial class EditItemViewModel : ObservableObject
+    public partial class EditItemViewModel : 
+        ObservableObject, IQueryAttributable
     {
         [ObservableProperty]
         private ShopListItem _Item;
+
+        public Func<ShopListItem, Task> RefreshParentAction { get; set; }
+      
+        public void ApplyQueryAttributes(IDictionary<string, object>query)
+        {
+            if (query.TryGetValue("Item", out var item))
+            {
+                Item = (ShopListItem)item;
+            }
+            if (query.TryGetValue("RefreshParentAction", out var refreshParentAction))
+            {
+                RefreshParentAction = (Func<ShopListItem, Task>)refreshParentAction;
+            }
+            query.Clear();
+        }
+
         [RelayCommand]
         public async Task SaveAsync () 
         {
+            // guarda 
+            await AppSqliteDatabase.AddAsync(Item);
+            // agrega el nuevo articulo
+            await RefreshParentAction(Item);
             await Shell.Current.GoToAsync("..");
          }
     }
